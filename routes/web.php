@@ -1,13 +1,20 @@
 <?php
 
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SaleController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
+Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('login', [LoginController::class, 'login']);
+Route::post('logout', [LoginController::class, 'logout'])->name('logout');
+Route::get('register', [RegisterController::class, 'showRegistrationForm'])->name('register');
+Route::post('register', [RegisterController::class, 'register']);
 
 Route::get('esqueci-minha-senha', [ForgotPasswordController::class, 'showForgotForm'])->name('forget.password');
 Route::post('esqueci-minha-senha', [ForgotPasswordController::class, 'sendResetLink'])->name('forget.email');
@@ -15,7 +22,6 @@ Route::get('reset-password/{token}', [ResetPasswordController::class, 'showReset
 Route::post('reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
 
 Route::get('/', fn () => redirect()->route('login'));
-Auth::routes();
 
 Route::middleware('auth')->group(function () {
     Route::get('/home', fn () => redirect()->route('sales.index'))->name('dashboard');

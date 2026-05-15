@@ -4,8 +4,8 @@
 Projeto Laravel focado exclusivamente em vendas: autenticação, clientes, produtos, formas de pagamento, vendas com itens e parcelas, filtros e PDF.
 
 ## Tecnologias
-- Laravel 12
-- PHP 8.2+
+- Laravel 13
+- PHP 8.3+
 - MySQL/SQL
 - Bootstrap
 - jQuery
@@ -21,7 +21,7 @@ php artisan serve
 ```
 
 ## Configuração
-Ajuste credenciais de banco no arquivo `.env`.
+Ajuste credenciais de banco no arquivo `.env`. O Laravel 13 exige PHP 8.3 ou superior.
 
 ## Login padrão
 - Email: `admin@dctec.com`

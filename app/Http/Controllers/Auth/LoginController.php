@@ -51,24 +51,7 @@ class LoginController extends Controller
         // ✅ Login OK
         $request->session()->regenerate();
 
-        $user = Auth::user();
-        $permission = (int) ($user->permission ?? 0);
-
-        if ((int) $permission === 1) {
-            return redirect()->intended(route('dashboard'));
-        }
-
-        if ((int) $permission === 2) {
-            return redirect()->intended(route('member.home'));
-        }
-
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect()
-            ->route('login')
-            ->with('warning', 'Acesso permitido apenas pelo app. Baixe/abra o aplicativo e entre por lá.');
+        return redirect()->intended(route('dashboard'));
     }
 
 
